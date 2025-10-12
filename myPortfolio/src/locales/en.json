@@ -1,0 +1,60 @@
+{
+  "navbar": {
+    "title": "MyPortfolio",
+    "about": "About",
+    "skills": "Skills",
+    "projects": "Projects",
+    "contact": "Contact"
+  },
+  
+  "hero": {
+    "greeting": "Hi, I’m",
+    "name": "Abdul Qadir Nasrat",
+    "description": "A passionate Web Developer crafting modern, responsive, and beautiful web experiences.",
+    "viewWork": "View My Work",
+    "contact": "Contact Me"
+  }
+  ,
+  "about": {
+    "title": "About Me",
+    "description": "I’m Abdul Qadir Nasrat, a passionate Web Developer focused on building modern, responsive, and user-friendly web applications. I love working with the latest technologies to create smooth, interactive, and visually appealing web experiences.",
+    "stats": {
+      "projects": "Projects Done",
+      "experience": "Years of Experience",
+      "clients": "Happy Clients"
+    },
+    "skills": {
+      "html": "HTML",
+      "css": "CSS",
+      "javascript": "JavaScript",
+      "react": "React",
+      "node": "Node.js",
+      "php": "PHP",
+      "mysql": "MySQL",
+      "laravel": "Laravel",
+      "bootstrap": "Bootstrap"
+    },
+    "experience": {
+      "webDeveloper": "Web Developer Intern",
+      "frontendCourse": "Frontend Web Development"
+    }
+  }
+,
+
+  "skills": {
+    "title": "My Skills",
+    "description": "These are the technologies and tools I use to build modern web applications.",
+    "html": "HTML5",
+    "css": "CSS3",
+    "js": "JavaScript",
+    "bootstrap": "Bootstrap",
+    "tailwind": "TailwindCSS",
+    "php": "PHP",
+    "laravel": "Laravel",
+    "mysql": "MySQL"
+  }
+
+
+
+
+}
