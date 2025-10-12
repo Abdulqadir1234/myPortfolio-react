@@ -53,6 +53,34 @@
     "laravel": "لاراول",
     "mysql": "مای‌اس‌کیو‌ال"
   }
+,
+  "projects": {
+    "title": "پروژه‌ها",
+    "portfolio": "وبسایت شخصی",
+    "ecommerce": "فروشگاه آنلاین",
+    "taskManager": "پروژه فرانت‌اند",
+    "filterAll": "همه",
+    "filterWeb": "وب",
+    "filterMobile": "موبایل",
+    "filterLaravel": "لاراول",
+    "viewButton": "مشاهده پروژه"
+  }
+,
+  "contact": {
+    "title": "ارتباط با من",
+    "subtitle": "از طریق فرم یا واتساپ پیام بفرستید",
+    "name": "نام",
+    "email": "ایمیل",
+    "message": "پیام",
+    "sendButton": "ارسال از طریق واتساپ",
+    "success": "پیام با موفقیت ارسال شد!",
+    "errorRequired": "لطفاً تمام فیلدها را پر کنید",
+    "errorEmail": "لطفاً ایمیل معتبر وارد کنید",
+    "directMessage": "یا مستقیماً از طریق واتساپ تماس بگیرید:",
+    "orEmail": "یا از طریق ایمیل:"
+  }
+
+
 
 
 
