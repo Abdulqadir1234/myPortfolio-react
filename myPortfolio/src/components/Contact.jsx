@@ -1,7 +1,10 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { useTranslation } from "react-i18next";
 
 export default function Contact() {
+  const { t } = useTranslation();
+
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
@@ -9,7 +12,7 @@ export default function Contact() {
   const [success, setSuccess] = useState(false);
 
   const sendWhatsApp = () => {
-    const phone = "+93745562728"; // Your WhatsApp number
+    const phone = "+93745562728";
     const text = `Hello, my name is ${name}. Email: ${email}. Message: ${message}`;
     const url = `https://wa.me/${phone.replace("+", "")}?text=${encodeURIComponent(text)}`;
     window.open(url, "_blank");
@@ -21,13 +24,13 @@ export default function Contact() {
     setSuccess(false);
 
     if (!name || !email || !message) {
-      setError("Please fill in all fields");
+      setError(t("contact.errorRequired"));
       return;
     }
 
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(email)) {
-      setError("Please enter a valid email address");
+      setError(t("contact.errorEmail"));
       return;
     }
 
@@ -50,15 +53,16 @@ export default function Contact() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
         >
-          Contact Me
+          {t("contact.title")}
         </motion.h2>
+
         <motion.p
           className="text-gray-600 mb-10"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.2 }}
         >
-          Send me a message via the form or WhatsApp
+          {t("contact.subtitle")}
         </motion.p>
 
         <motion.form
@@ -88,53 +92,52 @@ export default function Contact() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
               >
-                Message sent successfully!
+                {t("contact.success")}
               </motion.p>
             )}
           </AnimatePresence>
 
-         {/* Name */}
-<div className="relative">
-  <input
-    type="text"
-    value={name}
-    onChange={(e) => setName(e.target.value)}
-    placeholder=" "  // <-- empty placeholder for floating label
-    className="peer w-full p-4 rounded-xl border border-gray-300 focus:ring-2 focus:ring-indigo-400 focus:ring-offset-1 focus:ring-offset-gray-50 outline-none transition shadow-md"
-  />
-  <label className="absolute left-4 -top-3 text-gray-500 text-sm peer-placeholder-shown:top-4 peer-placeholder-shown:text-gray-400 peer-placeholder-shown:text-base transition-all">
-    Name
-  </label>
-</div>
+          {/* Name */}
+          <div className="relative">
+            <input
+              type="text"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              placeholder=" "
+              className="peer w-full p-4 rounded-xl border border-gray-300 focus:ring-2 focus:ring-indigo-400 focus:ring-offset-1 focus:ring-offset-gray-50 outline-none transition shadow-md"
+            />
+            <label className="absolute left-4 -top-3 text-gray-500 text-sm peer-placeholder-shown:top-4 peer-placeholder-shown:text-gray-400 peer-placeholder-shown:text-base transition-all">
+              {t("contact.name")}
+            </label>
+          </div>
 
-{/* Email */}
-<div className="relative">
-  <input
-    type="email"
-    value={email}
-    onChange={(e) => setEmail(e.target.value)}
-    placeholder=" "
-    className="peer w-full p-4 rounded-xl border border-gray-300 focus:ring-2 focus:ring-indigo-400 focus:ring-offset-1 focus:ring-offset-gray-50 outline-none transition shadow-md"
-  />
-  <label className="absolute left-4 -top-3 text-gray-500 text-sm peer-placeholder-shown:top-4 peer-placeholder-shown:text-gray-400 peer-placeholder-shown:text-base transition-all">
-    Email
-  </label>
-</div>
+          {/* Email */}
+          <div className="relative">
+            <input
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder=" "
+              className="peer w-full p-4 rounded-xl border border-gray-300 focus:ring-2 focus:ring-indigo-400 focus:ring-offset-1 focus:ring-offset-gray-50 outline-none transition shadow-md"
+            />
+            <label className="absolute left-4 -top-3 text-gray-500 text-sm peer-placeholder-shown:top-4 peer-placeholder-shown:text-gray-400 peer-placeholder-shown:text-base transition-all">
+              {t("contact.email")}
+            </label>
+          </div>
 
-{/* Message */}
-<div className="relative">
-  <textarea
-    rows="5"
-    value={message}
-    onChange={(e) => setMessage(e.target.value)}
-    placeholder=" "
-    className="peer w-full p-4 rounded-xl border border-gray-300 focus:ring-2 focus:ring-indigo-400 focus:ring-offset-1 focus:ring-offset-gray-50 outline-none transition shadow-md"
-  ></textarea>
-  <label className="absolute left-4 -top-3 text-gray-500 text-sm peer-placeholder-shown:top-4 peer-placeholder-shown:text-gray-400 peer-placeholder-shown:text-base transition-all">
-    Message
-  </label>
-</div>
-
+          {/* Message */}
+          <div className="relative">
+            <textarea
+              rows="5"
+              value={message}
+              onChange={(e) => setMessage(e.target.value)}
+              placeholder=" "
+              className="peer w-full p-4 rounded-xl border border-gray-300 focus:ring-2 focus:ring-indigo-400 focus:ring-offset-1 focus:ring-offset-gray-50 outline-none transition shadow-md"
+            ></textarea>
+            <label className="absolute left-4 -top-3 text-gray-500 text-sm peer-placeholder-shown:top-4 peer-placeholder-shown:text-gray-400 peer-placeholder-shown:text-base transition-all">
+              {t("contact.message")}
+            </label>
+          </div>
 
           <motion.button
             type="submit"
@@ -142,7 +145,7 @@ export default function Contact() {
             whileTap={{ scale: 0.95 }}
             className="w-full py-3 rounded-xl bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 text-white font-semibold shadow-lg hover:shadow-2xl transition-all"
           >
-            Send via WhatsApp
+            {t("contact.sendButton")}
           </motion.button>
 
           <motion.p
@@ -151,7 +154,7 @@ export default function Contact() {
             animate={{ opacity: 1 }}
             transition={{ duration: 0.6, delay: 0.3 }}
           >
-            Or contact me directly on WhatsApp:{" "}
+            {t("contact.directMessage")}{" "}
             <a
               href="https://wa.me/93745562728"
               target="_blank"
@@ -160,7 +163,7 @@ export default function Contact() {
             >
               +93745562728
             </a>{" "}
-            or via email:{" "}
+            {t("contact.orEmail")}{" "}
             <a
               href="mailto:abdulqadirnasrat483@gmail.com"
               className="text-indigo-500 font-semibold hover:underline"
