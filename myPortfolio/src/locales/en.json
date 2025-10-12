@@ -53,6 +53,34 @@
     "laravel": "Laravel",
     "mysql": "MySQL"
   }
+,
+  "projects": {
+    "title": "Projects",
+    "portfolio": "Portfolio Website",
+    "ecommerce": "E-commerce Store",
+    "taskManager": "Frontend Project",
+    "filterAll": "All",
+    "filterWeb": "Web",
+    "filterMobile": "Mobile",
+    "filterLaravel": "Laravel",
+    "viewButton": "View Project"
+  }
+,
+  "contact": {
+    "title": "Contact Me",
+    "subtitle": "Send me a message via the form or WhatsApp",
+    "name": "Name",
+    "email": "Email",
+    "message": "Message",
+    "sendButton": "Send via WhatsApp",
+    "success": "Message sent successfully!",
+    "errorRequired": "Please fill in all fields",
+    "errorEmail": "Please enter a valid email address",
+    "directMessage": "Or contact me directly on WhatsApp:",
+    "orEmail": "or via email:"
+  }
+
+
 
 
 
