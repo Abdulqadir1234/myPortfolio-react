@@ -1,55 +1,74 @@
 import { motion } from "framer-motion";
-import { FaHtml5, FaCss3Alt, FaJsSquare, FaReact, FaNodeJs, FaPhp, FaDatabase, FaLaravel, FaBootstrap } from "react-icons/fa";
+import { useTranslation } from "react-i18next";
+import {
+  FaHtml5,
+  FaCss3Alt,
+  FaJsSquare,
+  FaReact,
+  FaNodeJs,
+  FaPhp,
+  FaDatabase,
+  FaLaravel,
+  FaBootstrap,
+} from "react-icons/fa";
 
 export default function About() {
+  const { t, i18n } = useTranslation();
+  const isFa = i18n.language === "fa";
+
   const skills = [
-    { name: "HTML", level: 95, icon: <FaHtml5 className="text-orange-500 w-6 h-6" /> },
-    { name: "CSS", level: 90, icon: <FaCss3Alt className="text-blue-500 w-6 h-6" /> },
-    { name: "JavaScript", level: 85, icon: <FaJsSquare className="text-yellow-400 w-6 h-6" /> },
-    { name: "React", level: 80, icon: <FaReact className="text-sky-400 w-6 h-6" /> },
-    { name: "Node.js", level: 70, icon: <FaNodeJs className="text-green-600 w-6 h-6" /> },
-    { name: "PHP", level: 75, icon: <FaPhp className="text-purple-600 w-6 h-6" /> },
-    { name: "MySQL", level: 80, icon: <FaDatabase className="text-indigo-500 w-6 h-6" /> },
-    { name: "Laravel", level: 80, icon: <FaLaravel className="text-red-600 w-6 h-6" /> },
-    { name: "Bootstrap", level: 85, icon: <FaBootstrap className="text-purple-500 w-6 h-6" /> },
+    { name: t("about.skills.html"), level: 95, icon: <FaHtml5 className="text-orange-500 w-6 h-6" /> },
+    { name: t("about.skills.css"), level: 90, icon: <FaCss3Alt className="text-blue-500 w-6 h-6" /> },
+    { name: t("about.skills.javascript"), level: 85, icon: <FaJsSquare className="text-yellow-400 w-6 h-6" /> },
+    { name: t("about.skills.react"), level: 80, icon: <FaReact className="text-sky-400 w-6 h-6" /> },
+    { name: t("about.skills.node"), level: 70, icon: <FaNodeJs className="text-green-600 w-6 h-6" /> },
+    { name: t("about.skills.php"), level: 75, icon: <FaPhp className="text-purple-600 w-6 h-6" /> },
+    { name: t("about.skills.mysql"), level: 80, icon: <FaDatabase className="text-indigo-500 w-6 h-6" /> },
+    { name: t("about.skills.laravel"), level: 80, icon: <FaLaravel className="text-red-600 w-6 h-6" /> },
+    { name: t("about.skills.bootstrap"), level: 85, icon: <FaBootstrap className="text-purple-500 w-6 h-6" /> },
   ];
 
   const experiences = [
-    { year: "2024", title: "Web Developer Intern", company: "Ministry Of Communacations and Technology" },
-    { year: "2023", title: "Frontend Web Development", company: "Upskill Course" },
-    
+    { year: "2024", title: t("about.experience.webDeveloper"), company: "Ministry of Communications and Technology" },
+    { year: "2023", title: t("about.experience.frontendCourse"), company: "Upskill Course" },
   ];
 
   const stats = [
-    { title: "Projects Done", value: 25 },
-    { title: "Years of Experience", value: 1 },
-    { title: "Happy Clients", value: 15 },
+    { title: t("about.stats.projects"), value: 25 },
+    { title: t("about.stats.experience"), value: 1 },
+    { title: t("about.stats.clients"), value: 15 },
   ];
 
   return (
-    <section id="about" className="py-20 bg-white text-gray-800">
-      <div className="max-w-6xl mx-auto px-6 text-center md:text-left">
+    <section
+      id="about"
+      className={`py-20 bg-white text-gray-800 transition-all duration-500 ${
+        isFa ? "text-right" : "text-left"
+      }`}
+      dir={isFa ? "rtl" : "ltr"}
+    >
+      <div className="max-w-6xl mx-auto px-6">
         <motion.h2
-          className="text-4xl font-bold mb-8"
+          className="text-4xl font-bold mb-8 text-center md:text-left"
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
         >
-          About Me
+          {t("about.title")}
         </motion.h2>
 
         {/* Description */}
         <motion.p
-          className="mb-10 text-lg max-w-3xl"
-          initial={{ opacity: 0, x: -30 }}
+          className={`mb-10 text-lg max-w-3xl ${isFa ? "ml-auto" : ""}`}
+          initial={{ opacity: 0, x: isFa ? 30 : -30 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.6, delay: 0.2 }}
         >
-          I’m Abdul Qadir Nasrat, a passionate Web Developer focused on building modern, responsive, and user-friendly web applications. I love working with the latest technologies to create smooth, interactive, and visually appealing web experiences.
+          {t("about.description")}
         </motion.p>
 
         {/* Stats */}
-        <div className="flex justify-center md:justify-start gap-8 mb-10">
+        <div className={`flex justify-center md:justify-start gap-8 mb-10 ${isFa ? "flex-row-reverse" : ""}`}>
           {stats.map((stat, index) => (
             <motion.div
               key={index}
@@ -91,19 +110,23 @@ export default function About() {
         </div>
 
         {/* Experience Timeline */}
-        <div className="relative border-l-2 border-indigo-500 pl-6 ml-4">
+        <div className={`relative border-${isFa ? "r" : "l"}-2 border-indigo-500 ${isFa ? "pr-6 mr-4" : "pl-6 ml-4"}`}>
           {experiences.map((exp, index) => (
             <motion.div
               key={index}
               className="mb-6 relative"
-              initial={{ opacity: 0, x: -30 }}
+              initial={{ opacity: 0, x: isFa ? 30 : -30 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: index * 0.2 }}
             >
-              <div className="absolute -left-4 w-3 h-3 bg-indigo-500 rounded-full mt-1"></div>
+              <div
+                className={`absolute ${isFa ? "-right-4" : "-left-4"} w-3 h-3 bg-indigo-500 rounded-full mt-1`}
+              ></div>
               <p className="font-semibold">{exp.title}</p>
-              <p className="text-gray-500">{exp.company} – {exp.year}</p>
+              <p className="text-gray-500">
+                {exp.company} – {exp.year}
+              </p>
             </motion.div>
           ))}
         </div>
